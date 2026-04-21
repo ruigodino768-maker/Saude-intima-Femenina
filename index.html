@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Saúde Íntima Feminina - Quiz Oficial</title>
+    
+    <!-- Meta Pixel Code -->
+    <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    </script>
+    <!-- End Meta Pixel Code -->
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Decoração de Fundo -->
+    <div class="bg-blob" style="top:-10%; left:-10%;"></div>
+    <div class="bg-blob" style="bottom:10%; right:0%; opacity: 0.15; width:400px; height:400px; filter: blur(100px);"></div>
+
+    <!-- API do Vimeo -->
+    <script src="https://player.vimeo.com/api/player.js"></script>
+
+    <div id="app-container">
+        <!-- Progress Box (Back Button + Bar) -->
+        <div id="progress-container" style="display: none; align-items: center; gap: 10px; margin-bottom: 30px;">
+            <button class="btn-back" onclick="prevQuestion()" aria-label="Voltar etapa">
+                <svg viewBox="0 0 24 24" fill="currentColor" style="width: 24px; height: 24px;"><path d="M15.41 16.59L10.83 12l4.58-4.59L14 6l-6 6 6 6 1.41-1.41z"/></svg>
+            </button>
+            <div class="progress-container-bar">
+                <div class="progress-bar" id="progress-bar"></div>
+            </div>
+        </div>
+
+        <!-- Section: Intro -->
+        <div id="section-intro" class="fade-in">
+            <div class="medical-authority-badge">
+                <svg viewBox="0 0 24 24" fill="currentColor" class="icon-cross"><path d="M19 3H5c-1.1 0-1.99.9-1.99 2L3 19c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-1 11h-4v4h-4v-4H6v-4h4V6h4v4h4v4z"/></svg>
+                <span>Protocolo Clínico Verificado 2026</span>
+            </div>
+            <h1>Saúde Íntima Feminina: Elimine Corrimento, Odor e Irritações 🌸</h1>
+            
+            <!-- Imagem Hero Premium -->
+            <div class="hero-image-container">
+                <img src="hero.png" alt="Saúde Íntima Feminina" class="hero-image">
+                <div class="hero-badge">⚠️ Análise Necessária</div>
+            </div>
+
+            <!-- Tags de Sintomas para Urgência -->
+            <div style="margin-bottom: 20px; text-align: center;">
+                <span class="symptom-tag">🚨 Corrimento</span>
+                <span class="symptom-tag">😷 Odor Forte</span>
+                <span class="symptom-tag">🔥 Candidíase</span>
+                <span class="symptom-tag">💉 Inflamação</span>
+            </div>
+
+            <button class="btn-primary" onclick="startQuiz()">COMEÇAR O TESTE AGORA ➔</button>
+            <p class="subheadline">Descubra em 30 segundos como equilibrar sua saúde vaginal com hábitos simples e definitivos. ⏱️✨</p>
+        </div>
+
+        <!-- Section: Quiz -->
+        <div id="section-quiz" style="display: none;">
+            <div id="quiz-content" class="fade-in">
+                <!-- Questions injected here -->
+            </div>
+        </div>
+
+        <!-- Section: Loading / Analysis -->
+        <div id="section-loading" class="loader">
+            <div class="spinner-outer"></div>
+            <h2 id="loading-text" style="color: var(--secondary); margin-bottom: 10px;">Analisando... 🔍</h2>
+            <p class="subheadline" style="text-align: center;">Cruzando dados com perfis de saúde... 🧬</p>
+        </div>
+
+        <!-- Section: VSL (Video Sales Letter) -->
+        <div id="section-vsl" style="display: none;" class="fade-in">
+            <div class="vsl-header">
+
+                <div class="vsl-tag">⚠️ VÍDEO SEGURO E PRIVADO</div>
+                <h2>IMPORTANTE: Assista até o final para liberar seu acesso</h2>
+            </div>
+            
+            <div class="video-container">
+                <div class="video-wrapper">
+                    <!-- Player do Vimeo -->
+                    <iframe 
+                        id="vsl-player"
+                        src="https://player.vimeo.com/video/1184193097?badge=0&autopause=0&player_id=0&app_id=58479&controls=0" 
+                        frameborder="0" 
+                        allow="autoplay; fullscreen; picture-in-picture" 
+                        allowfullscreen 
+                        style="position:absolute;top:0;left:0;width:100%;height:100%;" 
+                        title="Vimeo Player">
+                    </iframe>
+                    <div id="video-lock-overlay" style="position: absolute; top:0; left:0; width:100%; height:100%; z-index: 5; display: none;"></div>
+                    
+                    <!-- Barra de Progresso Customizada (Invisível até o play) -->
+                    <div class="vsl-progress-wrapper" id="vsl-progress" style="display: none;">
+                        <div class="vsl-progress-bar" id="vsl-progress-fill"></div>
+                    </div>
+                </div>
+                <div class="video-overlay" onclick="startVideo()">
+                    <div class="play-button">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                    </div>
+                    <p>CLIQUE PARA ASSISTIR COM SOM 🔊</p>
+                </div>
+            </div>
+
+            <div class="vsl-footer">
+                <!-- Urgência Geográfica Dinâmica -->
+                <div class="scarcity-box" id="scarcity-message" style="display:none;">
+                    📍 Vagas limitadas disponíveis em <b>...</b>
+                </div>
+
+                <div class="live-counter">
+                    <span class="dot"></span> <b>542</b> pessoas assistindo agora
+                </div>
+                <!-- Botão com Contagem Regressiva -->
+                <button class="btn-primary btn-locked" id="vsl-cta" onclick="handleCheckout()" disabled>
+                    <span id="cta-text">AGUARDE... LIBERANDO EM 02:27</span>
+                </button>
+
+                <!-- Badges de Confiança Compactos -->
+                <div class="trust-badges" style="margin-top: 10px; margin-bottom: 20px;">
+                    <div class="trust-item">
+                        <img src="https://cdn-icons-png.flaticon.com/512/3588/3588267.png" alt="Garantia" style="width:16px; height:16px;">
+                        <span style="font-size: 0.8rem;">Garantia de Satisfação de 7 Dias</span>
+                    </div>
+                </div>
+
+                <!-- Prova Social Moçambicana na VSL (Restaurada e Visível) -->
+                <div class="reviews-section vsl-reviews" style="margin-top: 20px;">
+                    <h3 style="font-size: 1.1rem; margin-bottom: 15px;">O que as mulheres de Moçambique estão dizendo... ✨</h3>
+                    <div class="reviews-list">
+                        <div class="review-item">
+                            <div class="review-header">
+                                <span class="review-name">Filomena S. (Maputo)</span>
+                                <span class="review-time">há 1 min</span>
+                            </div>
+                            <div class="review-rating">★★★★★</div>
+                            <p class="review-text">Mana, o protocolo é real! Aqui em Maputo tentei de tudo e nada resolvia. Com este guia o odor desapareceu em 5 dias. Xicuta!</p>
+                        </div>
+
+                        <div class="review-item">
+                            <div class="review-header">
+                                <span class="review-name">Arlete Matsinhe (Matola)</span>
+                                <span class="review-time">há 4 min</span>
+                            </div>
+                            <div class="review-rating">★★★★★</div>
+                            <p class="review-text">Grata pela ajuda! Estava a sofrer com corrimento há meses e muita vergonha. Agora me sinto fresca e segura. Super recomendo a todas as manas.</p>
+                        </div>
+
+                        <div class="review-item">
+                            <div class="review-header">
+                                <span class="review-name">Zenaida (Xai-Xai, Gaza)</span>
+                                <span class="review-time">há 9 min</span>
+                            </div>
+                            <div class="review-rating">★★★★★</div>
+                            <p class="review-text">Fiquei na dúvida no início, mas arrisquei. O melhor investimento para a minha saúde íntima até hoje. Kandonga!</p>
+                        </div>
+
+                        <div class="review-item">
+                            <div class="review-header">
+                                <span class="review-name">Esperança L. (Inhambane)</span>
+                                <span class="review-time">há 15 min</span>
+                            </div>
+                            <div class="review-rating">★★★★★</div>
+                            <p class="review-text">Finalmente alguém explicou as coisas do jeito que a gente entende. Sem voltas! O resultado veio muito rápido, minhas primas já querem também.</p>
+                        </div>
+
+                        <div class="review-item">
+                            <div class="review-header">
+                                <span class="review-name">Maria José (Beira, Sofala)</span>
+                                <span class="review-time">há 22 min</span>
+                            </div>
+                            <div class="review-rating">★★★★★</div>
+                            <p class="review-text">Incrível como dicas simples mudam tanto a nossa confiança. Já indiquei para todas as minhas amigas aqui na Beira.</p>
+                        </div>
+
+                        <div class="review-item">
+                            <div class="review-header">
+                                <span class="review-name">Odete (Chimoio, Manica)</span>
+                                <span class="review-time">há 31 min</span>
+                            </div>
+                            <div class="review-rating">★★★★★</div>
+                            <p class="review-text">Estava cansada de gastar dinheiro com pomadas de farmácia que não resolviam. Este método foi a minha salvação definitiva.</p>
+                        </div>
+
+                        <div class="review-item">
+                            <div class="review-header">
+                                <span class="review-name">Suraia M. (Tete)</span>
+                                <span class="review-time">há 45 min</span>
+                            </div>
+                            <div class="review-rating">★★★★★</div>
+                            <p class="review-text">O diagnóstico personalizado acertou em cheio nos meus sintomas. Comecei o protocolo e já sinto a diferença na primeira noite.</p>
+                        </div>
+
+                        <div class="review-item">
+                            <div class="review-header">
+                                <span class="review-name">Anabela (Zambézia)</span>
+                                <span class="review-time">há 1h</span>
+                            </div>
+                            <div class="review-rating">★★★★★</div>
+                            <p class="review-text">Para quem está com medo de comprar, podem confiar. É seguro e funciona mesmo para quem tem candidíase recorrente como eu tinha.</p>
+                        </div>
+
+                        <div class="review-item">
+                            <div class="review-header">
+                                <span class="review-name">Fátima I. (Nampula)</span>
+                                <span class="review-time">há 2h</span>
+                            </div>
+                            <div class="review-rating">★★★★★</div>
+                            <p class="review-text">Meu marido notou logo a diferença. Sinto-me outra mulher, muito mais confiante. Vale cada Metical!</p>
+                        </div>
+
+                        <div class="review-item">
+                            <div class="review-header">
+                                <span class="review-name">Luísa (Lichinga, Niassa)</span>
+                                <span class="review-time">há 3h</span>
+                            </div>
+                            <div class="review-rating">★★★★★</div>
+                            <p class="review-text">Mesmo longe aqui no Niassa consegui ter acesso a este guia. Gratidão por pensarem na saúde da mulher moçambicana.</p>
+                        </div>
+
+                        <div class="review-item">
+                            <div class="review-header">
+                                <span class="review-name">Aida (Pemba, Cabo Delgado)</span>
+                                <span class="review-time">há 4h</span>
+                            </div>
+                            <div class="review-rating">★★★★★</div>
+                            <p class="review-text">Um divisor de águas. O conhecimento que passam aqui no guia é nota 10. Indico de olhos fechados!</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Section: Result -->
+        <div id="section-result" style="display: none;" class="fade-in">
+            <h1 style="font-size: 1.6rem; text-align: center;">🚨 RESULTADO EM ANÁLISE</h1>
+            <p class="subheadline" id="result-text-summary" style="margin-bottom: 25px;">
+                Carregando as melhores recomendações para você...
+            </p>
+            
+            <div class="highlight-card">
+                <!-- Conteúdo Dinâmico injetado via JS -->
+            </div>
+
+            <button class="btn-primary" onclick="goToVSL()">VER PROTOCOLO EM VÍDEO 🎬</button>
+
+            <!-- Seção de Prova Social (Depoimentos) -->
+            <div class="reviews-section">
+                <h3>Depoimentos em Tempo Real ✨</h3>
+                <div class="reviews-stats">
+                    <span class="rating-score">4.9/5</span>
+                    <span class="rating-stars">★★★★★</span>
+                    <span class="rating-count">(542 avaliações)</span>
+                </div>
+
+                <div class="reviews-list">
+                    <!-- Depoimento 1 -->
+                    <div class="review-item">
+                        <div class="review-header">
+                            <span class="review-name">Ana Beatriz S.</span>
+                            <span class="review-time">há 2 min</span>
+                        </div>
+                        <div class="review-rating">★★★★★</div>
+                        <p class="review-text">Gente, funciona de verdade! Eu sofria com candidíase recorrente há anos e esse guia foi a única coisa que realmente me deu um norte. Em uma semana já me sinto outra.</p>
+                    </div>
+
+                    <!-- Depoimento 2 -->
+                    <div class="review-item">
+                        <div class="review-header">
+                            <span class="review-name">Carla Medeiros</span>
+                            <span class="review-time">há 5 min</span>
+                        </div>
+                        <div class="review-rating">★★★★★</div>
+                        <p class="review-text">O melhor investimento que fiz na minha saúde íntima. Simples, prático e sem frescura. Adeus odor indesejado!</p>
+                    </div>
+
+                    <!-- Depoimento 3 -->
+                    <div class="review-item">
+                        <div class="review-header">
+                            <span class="review-name">Juliana Fontes</span>
+                            <span class="review-time">há 12 min</span>
+                        </div>
+                        <div class="review-rating">★★★★★</div>
+                        <p class="review-text">Eu estava muito insegura com meu corpo, mas as dicas desse guia me devolveram a confiança que eu tinha perdido. Recomendo muito!</p>
+                    </div>
+
+                    <!-- Depoimento 4 -->
+                    <div class="review-item">
+                        <div class="review-header">
+                            <span class="review-name">Mariana Lima</span>
+                            <span class="review-time">há 18 min</span>
+                        </div>
+                        <div class="review-rating">★★★★★</div>
+                        <p class="review-text">Incrível como coisas tão simples fazem tanta diferença. Nenhuma pomada de farmácia resolveu tão bem quanto esses protocolos.</p>
+                    </div>
+
+                    <!-- Depoimento 5 -->
+                    <div class="review-item">
+                        <div class="review-header">
+                            <span class="review-name">Renata P.</span>
+                            <span class="review-time">há 24 min</span>
+                        </div>
+                        <div class="review-rating">★★★★★</div>
+                        <p class="review-text">Já segui vários métodos da internet mas nenhum foi tão completo e personalizado como este. Vale cada centavo!</p>
+                    </div>
+
+                    <!-- Depoimento 6 -->
+                    <div class="review-item">
+                        <div class="review-header">
+                            <span class="review-name">Fernanda Oliveira</span>
+                            <span class="review-time">há 37 min</span>
+                        </div>
+                        <div class="review-rating">★★★★★</div>
+                        <p class="review-text">Estou muito feliz! O diagnóstico que vocês fizeram acertou em cheio nos meus sintomas. Comecei hoje e já estou animada.</p>
+                    </div>
+
+                    <!-- Depoimento 7 -->
+                    <div class="review-item">
+                        <div class="review-header">
+                            <span class="review-name">Patrícia G.</span>
+                            <span class="review-time">há 45 min</span>
+                        </div>
+                        <div class="review-rating">★★★★★</div>
+                        <p class="review-text">Um divisor de águas. Finalmente alguém explicou as coisas pra gente de um jeito humano e eficiente.</p>
+                    </div>
+
+                    <!-- Depoimento 8 -->
+                    <div class="review-item">
+                        <div class="review-header">
+                            <span class="review-name">Bianca Ramos</span>
+                            <span class="review-time">há 52 min</span>
+                        </div>
+                        <div class="review-rating">★★★★★</div>
+                        <p class="review-text">Se eu soubesse disso antes não teria gasto tanto dinheiro com ginecologista que só passava o mesmo remédio.</p>
+                    </div>
+
+                    <!-- Depoimento 9 -->
+                    <div class="review-item">
+                        <div class="review-header">
+                            <span class="review-name">Isabela S.</span>
+                            <span class="review-time">há 1h</span>
+                        </div>
+                        <div class="review-rating">★★★★★</div>
+                        <p class="review-text">Comprei para testar e me surpreendi. É tudo muito bem detalhado e seguro. Podem confiar!</p>
+                    </div>
+
+                    <!-- Depoimento 10 -->
+                    <div class="review-item">
+                        <div class="review-header">
+                            <span class="review-name">Suelen V.</span>
+                            <span class="review-time">há 1h agora</span>
+                        </div>
+                        <div class="review-rating">★★★★★</div>
+                        <p class="review-text">Hoje faz 15 dias que comecei e pela primeira vez eu não sinto mais aquele incômodo constante. Gratidão eterna! 🙏</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Seção de Informação e Trust -->
+        <div class="info-footer">
+            <div class="info-box medical-highlight">
+                <div class="info-header">
+                    <svg viewBox="0 0 24 24" fill="currentColor" class="icon-med"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 15h-2v-3h-3v-2h3V9h2v3h3v2h-3v3z"/></svg>
+                    <h4>🔒 Aviso Importante</h4>
+                </div>
+                <p>Este questionário é baseado em protocolos de saúde integrativa e estudos sobre o microbioma vaginal. Ele oferece uma avaliação preliminar personalizada sobre o equilíbrio da sua saúde íntima. Milhares de mulheres já identificaram a causa real de seus sintomas através desta análise.</p>
+            </div>
+
+            <div class="info-box">
+                <h4>✨ Por Que Funciona</h4>
+                <p>Mais de 50 mil mulheres já utilizaram esta mesma tecnologia de triagem para descobrir o protocolo ideal para o seu perfil. Suas respostas geram uma análise exclusiva, segura e adaptada às necessidades específicas do seu corpo.</p>
+            </div>
+
+            <div class="footer-copyright">
+                <p>© 2026 Segredos da Saúde Íntima™ — Todos os direitos reservados</p>
+                <p style="font-size: 0.75rem; margin-top: 5px; opacity: 0.8;">Cumprimos a LGPD e utilizamos criptografia de ponta para proteger totalmente os seus dados e sua privacidade.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notificações de Prova Social em Tempo Real (Pop-ups de Venda) -->
+    <div id="social-proof-float" class="social-proof-toast">
+        <div class="toast-content">
+            <div class="toast-avatar">✅</div>
+            <div class="toast-text">
+                <p id="toast-title">Maria de Maputo</p>
+                <p id="toast-sub">Liberou seu protocolo agora mesmo</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
